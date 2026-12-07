@@ -1,0 +1,38 @@
+# Optional native host adapter. Keep independent .app/.exe frontends as needed.
+cmake_minimum_required(VERSION 3.21)
+project(PixelicaConsoleGame LANGUAGES C)
+include("${CMAKE_CURRENT_SOURCE_DIR}/ConsoleProfile.cmake")
+find_package(Pixelica2D CONFIG REQUIRED)
+find_package(PixelicaUI CONFIG REQUIRED)
+set(PIXELICA_CONSOLE_GAME_SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/game.c" CACHE FILEPATH "Your game's native host adapter")
+set(PIXELICA_CONSOLE_GAME_ID "my-game" CACHE STRING "Stable lowercase storage/catalog id")
+set(PIXELICA_CONSOLE_GAME_TITLE "My Game" CACHE STRING "UTF-8 display title")
+string(LENGTH "${PIXELICA_CONSOLE_GAME_ID}" game_id_length)
+if(game_id_length GREATER 32 OR NOT PIXELICA_CONSOLE_GAME_ID MATCHES "^[a-z0-9][a-z0-9_-]*$" OR PIXELICA_CONSOLE_GAME_ID MATCHES "[-_]$")
+  message(FATAL_ERROR "Game ID must be lowercase ASCII, max 32 characters, starting/ending with a letter or digit")
+endif()
+string(LENGTH "${PIXELICA_CONSOLE_GAME_TITLE}" game_title_length)
+if(game_title_length EQUAL 0 OR game_title_length GREATER 128 OR PIXELICA_CONSOLE_GAME_TITLE MATCHES "[\r\n]")
+  message(FATAL_ERROR "Game title must be one line, 1..128 UTF-8 bytes")
+endif()
+if(NOT EXISTS "${PIXELICA_CONSOLE_GAME_SOURCE}")
+  message(FATAL_ERROR "Provide game.c implementing pixelica_console_game_v1, or set PIXELICA_CONSOLE_GAME_SOURCE. See docs/simulator.md.")
+endif()
+add_library(console_game MODULE "${PIXELICA_CONSOLE_GAME_SOURCE}")
+target_include_directories(console_game PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+target_compile_features(console_game PRIVATE c_std_11)
+target_link_libraries(console_game PRIVATE Pixelica2D::core Pixelica::ui)
+set_target_properties(console_game PROPERTIES PREFIX "" OUTPUT_NAME game
+  LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/game"
+  RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/game")
+foreach(config DEBUG RELEASE RELWITHDEBINFO MINSIZEREL)
+  set_target_properties(console_game PROPERTIES
+    LIBRARY_OUTPUT_DIRECTORY_${config} "${CMAKE_BINARY_DIR}/game"
+    RUNTIME_OUTPUT_DIRECTORY_${config} "${CMAKE_BINARY_DIR}/game")
+endforeach()
+if(MSVC)
+  target_compile_options(console_game PRIVATE /utf-8)
+endif()
+file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/game/game.ini"
+  CONTENT "id=${PIXELICA_CONSOLE_GAME_ID}\ntitle=${PIXELICA_CONSOLE_GAME_TITLE}\nlibrary=game${CMAKE_SHARED_MODULE_SUFFIX}\nicon=icon.bmp\nformat=1\nprofile=pixellica-dual-v1\nabi=1\nplatform=${PIXELICA_CONSOLE_NATIVE_TAG}\ntop=320x240\nbottom=320x80\nfps=60\ninput=buttons\ncolor=7595BD\n")
+configure_file("${CMAKE_CURRENT_SOURCE_DIR}/icon.bmp" "${CMAKE_BINARY_DIR}/game/icon.bmp" COPYONLY)

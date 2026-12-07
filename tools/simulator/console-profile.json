@@ -1,0 +1,13 @@
+{
+  "id": "pixellica-dual-v1",
+  "manifest_format": 1,
+  "native_abi": 1,
+  "top": {"width": 320, "height": 240, "format": "RGB565"},
+  "bottom": {"width": 320, "height": 80, "format": "RGB565"},
+  "update_hz": 60,
+  "input": {"mode": "buttons", "buttons": ["UP", "DOWN", "LEFT", "RIGHT", "A", "B", "X", "Y"], "touch": false, "analog": false},
+  "reserved_home": ["Home", "Guide", "on-screen HOME"],
+  "game_menu": {"keys": ["Escape", "Start"], "input_fields": ["menu_pressed", "menu_held"], "requires_host_input_size": true},
+  "icon": {"format": "BMP", "width": 128, "height": 128, "max_file_bytes": 4194304},
+  "note": "Declarative reference; host constants validate this profile. Editing this file does not change hardware or runtime limits. Native modules are not a sandbox; memory and CPU budgets are not enforced."
+}

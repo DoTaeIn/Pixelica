@@ -120,3 +120,7 @@ benchmarks/*.sha256
 /docs/2D_25D_PLAN.md
 /docs/verification/
 /docs/concepts/
+
+# Preserved in the private Pixelica-Games local backup archives
+/output/
+/assets/leaf-pet-v*/

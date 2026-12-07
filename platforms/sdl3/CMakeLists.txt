@@ -174,3 +174,8 @@ if(BUILD_TESTING)
   add_test(NAME pixelica_letterbox COMMAND pixelica_letterbox_test)
   set_tests_properties(pixelica_letterbox PROPERTIES LABELS "unit")
 endif()
+
+if(PIXELICA_BUILD_SIMULATOR)
+  add_library(pixelica_simulator_sdl INTERFACE)
+  target_link_libraries(pixelica_simulator_sdl INTERFACE ${PIXELICA_SDL3_TARGET})
+endif()

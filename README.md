@@ -313,3 +313,10 @@ UI와 2D 텍스트는 공통 `PIXELICA_Font`를 사용합니다. 내장 `pixelic
 `pixelica2d_draw_text_utf8()`로 완성형 한글·가나·일부 한자를 표시하고,
 `pixelica_font_check_text()`로 누락 글자를 검사합니다. 기본 작은 영문 폰트와 기존 바이트
 텍스트 API는 유지합니다. 폰트 지정·용량·OFL 고지·문자 조합 제한은 [다국어 가이드](docs/i18n.md)를 확인하세요.
+
+### SDL3 게임기 시뮬레이터
+
+`PIXELICA_BUILD_SIMULATOR=ON`으로 로컬 게임 폴더를 읽는 **Pixellica Virtual Console**을
+빌드할 수 있습니다. 아래 게임 목록은 전체 보기 버튼을 포함해 페이지당 6칸이며, 키보드·마우스·
+게임패드로 선택하고 같은 창에서 실행합니다. HOME 일시정지·이어하기·체크포인트와 선택 네이티브
+SDK 어댑터를 제공합니다. 빌드·게임 폴더 형식·제한은 [시뮬레이터 가이드](docs/simulator.md)를 확인하세요.
